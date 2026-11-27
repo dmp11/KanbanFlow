@@ -92,34 +92,34 @@ function TaskModal({ task, board, canEdit, onClose, onSaved }: { task: Task; boa
             </div>
             <div className="tabs">
               {(["comments","attachments","history"] as const).map(t => <button key={t} className={`tab ${tab===t?"active":""}`} onClick={() => setTab(t)}>{t==="comments"?"Комментарии":t==="attachments"?"Вложения":"История"}</button>)}
-              {(["comments","attachments","history"] as const).map(t => <button key={t} className={`tab ${tab===t?"active":""}`} onClick={() => setTab(t)}>{t==="comments"?"Комментарии":t==="attachments"?"Вложения":"История"}</button>)}
+            </div>
             {tab === "comments" && <div className="section stack">
               <div className="list">{details.comments.map(c => <div key={c.id} className="list-item"><div style={{ fontWeight: 600 }}>{c.author.name} <span className="muted" style={{ fontWeight: 400 }}>{new Date(c.createdAt).toLocaleString()}</span></div><div>{c.text}</div></div>)}</div>
               {canEdit && <div className="stack"><textarea className="textarea" value={comment} onChange={e => setComment(e.target.value)} placeholder="Комментарий, можно @имя" /><button className="btn primary" onClick={addComment}>Добавить</button></div>}
-              {canEdit && <div className="stack"><textarea className="textarea" value={comment} onChange={e => setComment(e.target.value)} placeholder="Комментарий, можно @имя" /><button className="btn primary" onClick={addComment}>Добавить</button></div>}
+            </div>}
             {tab === "attachments" && <div className="section stack">
               <div className="list">{details.attachments.map(a => <a key={a.id} className="list-item" href={assetUrl(`/uploads/${a.filename}`)} target="_blank" rel="noreferrer">{a.originalName} <span className="muted">({Math.round(a.size/1024)} KB)</span></a>)}</div>
               {canEdit && <input type="file" onChange={e => { const f = e.target.files?.[0]; if (f) uploadFile(f); e.currentTarget.value = ""; }} />}
               <div className="muted">До 50 МБ, до 10 файлов на задачу.</div>
-              <div className="muted">До 50 МБ, до 10 файлов на задачу.</div>
+            </div>}
             {tab === "history" && <div className="section list">{details.history.map(h => <div key={h.id} className="list-item"><div style={{ fontWeight: 600 }}>{h.user.name} ? {h.action}</div><div className="muted">{new Date(h.createdAt).toLocaleString()}</div><pre style={{ margin: "8px 0 0", whiteSpace: "pre-wrap", fontSize: 12 }}>{JSON.stringify(h.changes, null, 2)}</pre></div>)}</div>}
           </div>
           <div>
             <div className="section stack">
               <h4>Параметры</h4>
-              <h4>Параметры</h4>
               <label className="stack"><span className="muted">Приоритет</span>
+                <select className="select" disabled={!canEdit} value={details.priority} onChange={e => savePatch({ priority: e.target.value })}>
                   <option value="low">Низкий</option><option value="medium">Средний</option><option value="high">Срочно</option>
-                  <option value="low">Низкий</option><option value="medium">Средний</option><option value="high">Срочно</option>
+                </select>
               </label>
               <label className="stack"><span className="muted">Дедлайн</span>
-              <label className="stack"><span className="muted">Дедлайн</span>
+                <input className="input" type="date" disabled={!canEdit} value={details.deadline ? details.deadline.slice(0,10) : ""} onChange={e => savePatch({ deadline: e.target.value ? new Date(e.target.value).toISOString() : null })} />
               </label>
-              <label className="stack"><span className="muted">Исполнитель (ID)</span>
               <label className="stack"><span className="muted">Исполнитель (ID)</span>
                 <input className="input" disabled={!canEdit} value={details.assigneeId || ""} placeholder="UUID пользователя" onChange={e => setDetails({ ...details, assigneeId: e.target.value })} onBlur={() => savePatch({ assigneeId: details.assigneeId || null })} />
+              </label>
               <div className="muted">Для MVP назначение по ID участника; список участников доступен через API проекта.</div>
-              <div className="muted">Для MVP назначение по ID участника; список участников доступен через API проекта.</div>
+              {err && <div className="error">{err}</div>}
             </div>
           </div>
         </div>

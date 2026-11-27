@@ -45,7 +45,7 @@ tasksRouter.post("/", asyncHandler(async (req, res) => {
       deadline: body.deadline ? new Date(body.deadline) : null,
       assigneeId: body.assigneeId ?? null,
       order: (last?.order ?? -1) + 1,
-      history: { create: { action: "created", userId: req.user!.id, changes: { title: body.title } } },
+      history: { create: { action: "created" as const, userId: req.user!.id, changes: { title: body.title } as any } },
     },
     include: { assignee: { select: { id: true, name: true, email: true } }, _count: { select: { comments: true, attachments: true } } },
   });
@@ -121,7 +121,7 @@ tasksRouter.patch("/:id", asyncHandler(async (req, res) => {
         ...(body.assigneeId !== undefined ? { assigneeId: body.assigneeId } : {}),
         ...(body.columnId !== undefined && targetOrder === undefined ? { columnId: body.columnId } : {}),
         ...(body.order !== undefined && targetOrder === undefined ? { order: body.order } : {}),
-        history: Object.keys(next).length ? { create: { action: moved ? "moved" : "updated", userId: req.user!.id, changes: { old, next } } } : undefined,
+        history: Object.keys(next).length ? { create: { action: (moved ? "moved" : "updated") as "moved" | "updated", userId: req.user!.id, changes: { old: old as any, next: next as any } } } : undefined,
       },
       include: { assignee: { select: { id: true, name: true, email: true } }, _count: { select: { comments: true, attachments: true } } },
     });
@@ -157,7 +157,7 @@ tasksRouter.post("/:id/comments", asyncHandler(async (req, res) => {
     data: { taskId: String(req.params.id), authorId: req.user!.id, text: body.text },
     include: { author: { select: { id: true, name: true, email: true } } },
   });
-  await prisma.taskHistory.create({ data: { taskId: String(req.params.id), action: "commented", userId: req.user!.id, changes: { commentId: comment.id } } });
+  await prisma.taskHistory.create({ data: { taskId: String(req.params.id), action: "commented" as const, userId: req.user!.id, changes: { commentId: comment.id } as any } } });
   await notifyMentions(body.text, { actorId: req.user!.id, projectId, taskId: String(req.params.id) });
   publish(projectId, "comment.added", { taskId: String(req.params.id), comment });
   return ok(res, comment, 201);
