@@ -157,7 +157,7 @@ tasksRouter.post("/:id/comments", asyncHandler(async (req, res) => {
     data: { taskId: String(req.params.id), authorId: req.user!.id, text: body.text },
     include: { author: { select: { id: true, name: true, email: true } } },
   });
-  await prisma.taskHistory.create({ data: { taskId: String(req.params.id), action: "commented" as const, userId: req.user!.id, changes: { commentId: comment.id } as any } } });
+  await prisma.taskHistory.create({ data: { taskId: String(req.params.id), action: "commented" as const, userId: req.user!.id, changes: { commentId: comment.id } as any } });
   await notifyMentions(body.text, { actorId: req.user!.id, projectId, taskId: String(req.params.id) });
   publish(projectId, "comment.added", { taskId: String(req.params.id), comment });
   return ok(res, comment, 201);

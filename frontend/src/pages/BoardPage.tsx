@@ -88,14 +88,14 @@ function TaskModal({ task, board, canEdit, onClose, onSaved }: { task: Task; boa
           <div>
             <div className="section">
               <h4>Описание (Markdown)</h4>
-              {canEdit ? <textarea className="textarea" value={details.description || ""} onChange={e => setDetails({ ...details, description: e.target.value })} onBlur={() => savePatch({ description: details.description || null })} /> : <div className="list-item"><ReactMarkdown>{details.description || "_Нет описания_"}</ReactMarkdown></div>}
+              {canEdit ? <textarea className="textarea" value={details.description || ""} onChange={e = /> setDetails({ ...details, description: e.target.value })} onBlur={() => savePatch({ description: details.description || null })} /> : <div className="list-item"><ReactMarkdown>{details.description || "_Нет описания_"}</ReactMarkdown></div>}
             </div>
             <div className="tabs">
               {(["comments","attachments","history"] as const).map(t => <button key={t} className={`tab ${tab===t?"active":""}`} onClick={() => setTab(t)}>{t==="comments"?"Комментарии":t==="attachments"?"Вложения":"История"}</button>)}
             </div>
             {tab === "comments" && <div className="section stack">
               <div className="list">{details.comments.map(c => <div key={c.id} className="list-item"><div style={{ fontWeight: 600 }}>{c.author.name} <span className="muted" style={{ fontWeight: 400 }}>{new Date(c.createdAt).toLocaleString()}</span></div><div>{c.text}</div></div>)}</div>
-              {canEdit && <div className="stack"><textarea className="textarea" value={comment} onChange={e => setComment(e.target.value)} placeholder="Комментарий, можно @имя" /><button className="btn primary" onClick={addComment}>Добавить</button></div>}
+              {canEdit && <div className="stack"><textarea className="textarea" value={comment} onChange={e = /> setComment(e.target.value)} placeholder="Комментарий, можно @имя" /><button className="btn primary" onClick={addComment}>Добавить</button></div>}
             </div>}
             {tab === "attachments" && <div className="section stack">
               <div className="list">{details.attachments.map(a => <a key={a.id} className="list-item" href={assetUrl(`/uploads/${a.filename}`)} target="_blank" rel="noreferrer">{a.originalName} <span className="muted">({Math.round(a.size/1024)} KB)</span></a>)}</div>
@@ -241,7 +241,7 @@ export function BoardPage({ user }: { user: User | null }) {
   }
 
   if (!board) return <div className="container">Загрузка доски...</div>;
-  if (!board) return <div className="container">Загрузка доски...</div>;
+  const unread = notifications.filter(n => !n.readAt).length;
 
   return (
     <div className="container">
@@ -249,16 +249,16 @@ export function BoardPage({ user }: { user: User | null }) {
         <div>
           <h2 style={{ margin: 0 }}>{board.name}</h2>
           <div className="muted">Роль: {projectRole}. Поток задач, фильтры, SSE-обновления.</div>
-          <div className="muted">Роль: {projectRole}. Поток задач, фильтры, SSE-обновления.</div>
+        </div>
         <div className="filters">
           <input className="input" style={{ width: 220 }} placeholder="Поиск..." value={query} onChange={e => setQuery(e.target.value)} />
-          <input className="input" style={{ width: 220 }} placeholder="Поиск..." value={query} onChange={e => setQuery(e.target.value)} />
+          <select className="select" style={{ width: 160 }} value={assigneeFilter} onChange={e => setAssigneeFilter(e.target.value)}>
             <option value="">Все исполнители</option>
-            <option value="">Все исполнители</option>
+            {members.map(m => <option key={m.user.id} value={m.user.id}>{m.user.name}</option>)}
           </select>
           <select className="select" style={{ width: 140 }} value={priorityFilter} onChange={e => setPriorityFilter(e.target.value)}>
             <option value="">Любой приоритет</option><option value="low">Низкий</option><option value="medium">Средний</option><option value="high">Срочно</option>
-            <option value="">Любой приоритет</option><option value="low">Низкий</option><option value="medium">Средний</option><option value="high">Срочно</option>
+          </select>
           <select className="select" style={{ width: 150 }} value={deadlineFilter} onChange={e => setDeadlineFilter(e.target.value)}>
             <option value="">Любой дедлайн</option><option value="overdue">Просрочен</option><option value="upcoming">Предстоящий</option>
           </select>
@@ -268,7 +268,7 @@ export function BoardPage({ user }: { user: User | null }) {
               {notifications.length === 0 && <div className="muted">Нет уведомлений</div>}
               {notifications.map(n => <div key={n.id} className="list-item" style={{ opacity: n.readAt ? 0.65 : 1 }}>
                 <div style={{ fontWeight: 600 }}>{n.type}</div>
-                <div className="row" style={{ justifyContent: "space-between" }}><span className="muted">{new Date(n.createdAt).toLocaleString()}</span>{!n.readAt && <button className="btn" onClick={() => markRead(n.id)">Прочитано</button>}</div>
+                <div className="row" style={{ justifyContent: "space-between" }}><span className="muted">{new Date(n.createdAt).toLocaleString()}</span>{!n.readAt && <button className="btn" onClick={() => markRead(n.id)}>Прочитано</button>}</div>
               </div>)}
             </div>}
           </div>
