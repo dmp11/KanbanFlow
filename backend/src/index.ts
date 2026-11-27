@@ -40,7 +40,7 @@ app.use("/notifications", notificationsRouter);
 
 app.use(errorHandler);
 
-app.listen(env.PORT, () => {
+app.listen(env.PORT, "0.0.0.0", () => {
   logger.info({ port: env.PORT }, "KanbanFlow backend started");
 });
 
