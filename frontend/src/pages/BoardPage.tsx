@@ -88,21 +88,21 @@ function TaskModal({ task, board, canEdit, onClose, onSaved }: { task: Task; boa
           <div>
             <div className="section">
               <h4>Описание (Markdown)</h4>
-              {canEdit ? <textarea className="textarea" value={details.description || ""} onChange={e = /> setDetails({ ...details, description: e.target.value })} onBlur={() => savePatch({ description: details.description || null })} /> : <div className="list-item"><ReactMarkdown>{details.description || "_Нет описания_"}</ReactMarkdown></div>}
+              {canEdit ? <textarea className="textarea" value={details.description || ""} onChange={e => setDetails({ ...details, description: e.target.value })} onBlur={() => savePatch({ description: details.description || null })} /> : <div className="list-item"><ReactMarkdown>{details.description || "_Нет описания_"}</ReactMarkdown></div>}
             </div>
             <div className="tabs">
               {(["comments","attachments","history"] as const).map(t => <button key={t} className={`tab ${tab===t?"active":""}`} onClick={() => setTab(t)}>{t==="comments"?"Комментарии":t==="attachments"?"Вложения":"История"}</button>)}
             </div>
             {tab === "comments" && <div className="section stack">
               <div className="list">{details.comments.map(c => <div key={c.id} className="list-item"><div style={{ fontWeight: 600 }}>{c.author.name} <span className="muted" style={{ fontWeight: 400 }}>{new Date(c.createdAt).toLocaleString()}</span></div><div>{c.text}</div></div>)}</div>
-              {canEdit && <div className="stack"><textarea className="textarea" value={comment} onChange={e = /> setComment(e.target.value)} placeholder="Комментарий, можно @имя" /><button className="btn primary" onClick={addComment}>Добавить</button></div>}
+              {canEdit && <div className="stack"><textarea className="textarea" value={comment} onChange={e => setComment(e.target.value)} placeholder="Комментарий, можно @имя" /><button className="btn primary" onClick={addComment}>Добавить</button></div>}
             </div>}
             {tab === "attachments" && <div className="section stack">
               <div className="list">{details.attachments.map(a => <a key={a.id} className="list-item" href={assetUrl(`/uploads/${a.filename}`)} target="_blank" rel="noreferrer">{a.originalName} <span className="muted">({Math.round(a.size/1024)} KB)</span></a>)}</div>
               {canEdit && <input type="file" onChange={e => { const f = e.target.files?.[0]; if (f) uploadFile(f); e.currentTarget.value = ""; }} />}
               <div className="muted">До 50 МБ, до 10 файлов на задачу.</div>
             </div>}
-            {tab === "history" && <div className="section list">{details.history.map(h => <div key={h.id} className="list-item"><div style={{ fontWeight: 600 }}>{h.user.name} ? {h.action}</div><div className="muted">{new Date(h.createdAt).toLocaleString()}</div><pre style={{ margin: "8px 0 0", whiteSpace: "pre-wrap", fontSize: 12 }}>{JSON.stringify(h.changes, null, 2)}</pre></div>)}</div>}
+            {tab === "history" && <div className="section list">{details.history.map(h => <div key={h.id} className="list-item"><div style={{ fontWeight: 600 }}>{h.user.name} — {h.action}</div><div className="muted">{new Date(h.createdAt).toLocaleString()}</div><pre style={{ margin: "8px 0 0", whiteSpace: "pre-wrap", fontSize: 12 }}>{JSON.stringify(h.changes, null, 2)}</pre></div>)}</div>}
           </div>
           <div>
             <div className="section stack">
