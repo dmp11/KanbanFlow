@@ -1,6 +1,9 @@
 FROM node:20-alpine
 WORKDIR /app
 
+# Prisma engine requires OpenSSL on Alpine
+RUN apk add --no-cache openssl libc6-compat
+
 COPY package*.json ./
 RUN npm install
 
