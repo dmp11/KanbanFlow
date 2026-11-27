@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KanbanFlow — Брендбук · изд. 4.0 (печать)</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='8' fill='%232727C7'/%3E%3Crect x='9' y='19' width='7' height='20' rx='1.5' fill='%23F4F3EE'/%3E%3Crect x='20.5' y='11' width='7' height='28' rx='1.5' fill='%23F4F3EE'/%3E%3Crect x='32' y='23' width='7' height='16' rx='1.5' fill='%23F4F3EE'/%3E%3Crect x='30' y='4' width='12' height='8' rx='1.5' fill='%23FFCE1F'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F4F3EE; --mist:#E9E8E1; --white:#FBFAF6;
+  --ink:#15161B; --line:rgba(21,22,27,.28); --hair:rgba(21,22,27,.12);
+  --ultra:#2727C7; --ultra-d:#1D1D9E; --sun:#FFCE1F;
+  --gray:#9B9B92; --queue:#5A64E8; --work:#FFC531; --rev:#A566E8; --done:#2FB56B; --block:#E8483F;
+  --disp:'Oswald',sans-serif; --text:'IBM Plex Sans',sans-serif; --mono:'IBM Plex Mono',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:400 15.5px/1.68 var(--text);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--sun);color:var(--ink)}
+a{color:var(--ultra);text-decoration:none}
+svg{display:block}
+.mono{font-family:var(--mono)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:900;opacity:.045;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");}
+
+.page{max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,44px)}
+
+/* ---------- folio ---------- */
+.sheet{padding:clamp(52px,7vw,88px) 0 0}
+.sheet + .sheet{border-top:2.5px solid var(--ink)}
+.folio{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--ink);padding:0 2px 11px;margin-bottom:clamp(34px,5vw,58px);
+ font:600 9.5px/1.6 var(--mono);letter-spacing:.24em;text-transform:uppercase}
+.folio .fc{color:var(--ultra)}
+.kick{font:600 10.5px var(--mono);letter-spacing:.3em;text-transform:uppercase;color:var(--ultra);display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.kick::before{content:"";width:10px;height:10px;background:var(--sun);border:1.5px solid var(--ink)}
+h2.st{font:600 clamp(42px,6.6vw,84px)/0.98 var(--disp);text-transform:uppercase;letter-spacing:.005em;margin-bottom:16px}
+.hl{background:var(--ultra);color:var(--paper);padding:0 .14em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hl.sun{background:var(--sun);color:var(--ink)}
+.lede{max-width:66ch;font-size:clamp(15px,1.5vw,17px);opacity:.82}
+.shead{position:relative;margin-bottom:clamp(34px,4.5vw,54px)}
+.bnum{position:absolute;right:0;top:-14px;font:700 clamp(90px,13vw,180px)/1 var(--disp);color:transparent;-webkit-text-stroke:1.5px var(--ink);opacity:.22;pointer-events:none;user-select:none}
+@media(max-width:760px){.bnum{position:static;opacity:.14;line-height:.8;margin-bottom:8px}}
+.figcap{font:500 9.5px var(--mono);letter-spacing:.2em;text-transform:uppercase;opacity:.62;margin-top:12px}
+.sheetend{margin-top:clamp(52px,7vw,88px);border-top:1px solid var(--hair);padding:12px 2px;display:flex;justify-content:space-between;font:500 9px var(--mono);letter-spacing:.24em;text-transform:uppercase;opacity:.5}
+
+/* gentle scroll-rise (CSS only, off when unsupported / reduced motion) */
+@supports (animation-timeline: view()){
+@media (prefers-reduced-motion: no-preference){
+.rise{animation:riseIn linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+@keyframes riseIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+}}
+
+/* ================= ОБЛОЖКА ================= */
+.cover{padding-top:clamp(36px,5vw,64px)}
+.cover .folio{border-bottom:2.5px solid var(--ink)}
+.crop{position:relative}
+.crop i{position:absolute;width:16px;height:16px;border:0 solid var(--ink)}
+.crop i.tl{top:-8px;left:-8px;border-top-width:1.5px;border-left-width:1.5px}
+.crop i.tr{top:-8px;right:-8px;border-top-width:1.5px;border-right-width:1.5px}
+.crop i.bl{bottom:-8px;left:-8px;border-bottom-width:1.5px;border-left-width:1.5px}
+.crop i.br{bottom:-8px;right:-8px;border-bottom-width:1.5px;border-right-width:1.5px}
+.cov-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(28px,4vw,56px);align-items:start}
+.cov-title{font:600 clamp(84px,13.5vw,190px)/0.84 var(--disp);text-transform:uppercase;letter-spacing:.005em;margin:20px 0 26px}
+.cov-title .l2{color:transparent;-webkit-text-stroke:2.5px var(--ink)}
+.cov-title .arr{color:var(--ultra);font-size:.55em;vertical-align:.34em}
+.cov-sub{max-width:44ch;font-size:clamp(15px,1.5vw,17.5px);opacity:.85}
+.cov-meta{margin-top:30px;display:grid;gap:8px;font:500 11px var(--mono);letter-spacing:.12em}
+.cov-meta div{display:flex;gap:14px;border-bottom:1px solid var(--hair);padding-bottom:7px}
+.cov-meta b{font-weight:600;min-width:120px;text-transform:uppercase;letter-spacing:.18em;color:var(--ultra)}
+.stamp{margin-top:34px;display:inline-grid;place-items:center;width:118px;height:118px;border:2px solid var(--block);border-radius:50%;transform:rotate(-9deg);
+ color:var(--block);font:600 10px/1.5 var(--mono);letter-spacing:.2em;text-transform:uppercase;text-align:center;padding:12px}
+.stamp::before{content:"";position:absolute}
+
+/* чертёж потока */
+.draft{position:relative;border:2px solid var(--ink);background:var(--white);padding:18px;
+ background-image:repeating-linear-gradient(0deg,transparent 0 23px,rgba(39,39,199,.09) 23px 24px),repeating-linear-gradient(90deg,transparent 0 23px,rgba(39,39,199,.09) 23px 24px)}
+.draft-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.dcol{border:1.5px dashed var(--line);padding:9px;display:flex;flex-direction:column;gap:9px;min-height:214px}
+.dch{font:600 8.5px var(--mono);letter-spacing:.18em;text-transform:uppercase;opacity:.6;padding:2px 2px 5px;display:flex;justify-content:space-between}
+.dcard{border:1.5px solid var(--ink);background:var(--paper);padding:8px 9px;font-size:10.5px;line-height:1.45}
+.dcard b{display:block;font:600 8px var(--mono);letter-spacing:.14em;opacity:.55;margin-bottom:3px}
+.dcard.ghost{border-style:dashed;background:transparent;color:rgba(21,22,27,.5);font:500 8.5px/1.6 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.dcard.fly{background:var(--sun);transform:rotate(8deg) translateY(-4px);box-shadow:3px 3px 0 var(--ink)}
+.flight{position:absolute;left:52%;top:22px;width:42%;height:52px;overflow:visible}
+.dim{display:flex;align-items:center;gap:8px;margin-top:14px;font:500 8.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;opacity:.65}
+.dim::before,.dim::after{content:"";flex:1;border-top:1px solid var(--ink);position:relative}
+.regrow{display:flex;align-items:center;gap:16px;margin-top:26px;color:rgba(21,22,27,.5)}
+.regrow svg{width:22px;height:22px}
+.regrow span{font:500 8.5px var(--mono);letter-spacing:.24em;text-transform:uppercase}
+.proof{margin-top:clamp(40px,5vw,60px)}
+.proof-cap{font:600 9px var(--mono);letter-spacing:.3em;text-transform:uppercase;opacity:.6;margin-bottom:8px}
+.proof-strip{display:flex;border:1.5px solid var(--ink);overflow:hidden}
+.pf{flex:1;height:52px;display:flex;align-items:flex-end;padding:6px 8px;font:600 8px var(--mono);letter-spacing:.16em;text-transform:uppercase;border-right:1px solid var(--ink)}
+.pf:last-child{border-right:none}
+@media(max-width:920px){.cov-grid{grid-template-columns:1fr}.dcol{min-height:150px}}
+@media(max-width:640px){.pf{padding:4px 5px;font-size:6.5px}}
+
+/* ================= СОДЕРЖАНИЕ ================= */
+.toc-list{display:grid;gap:2px;border-top:1px solid var(--ink)}
+.toc-row{display:flex;align-items:baseline;gap:16px;padding:15px 4px;border-bottom:1px solid var(--hair);font-size:17px}
+.toc-row .n{font:600 13px var(--mono);color:var(--ultra);letter-spacing:.1em}
+.toc-row .t{font:500 17px var(--disp);text-transform:uppercase;letter-spacing:.02em}
+.toc-row .dots{flex:1;border-bottom:1.5px dotted var(--line);transform:translateY(-4px)}
+.toc-row .pg{font:600 13px var(--mono);letter-spacing:.08em}
+.toc-note{margin-top:34px;max-width:56ch;font-size:14px;opacity:.72}
+.toc-note .mark{background:linear-gradient(transparent 58%,var(--sun) 58%);padding:0 2px}
+
+/* ================= 01 ПЛАТФОРМА ================= */
+.manif{font:600 clamp(30px,4.6vw,58px)/1.12 var(--disp);text-transform:uppercase;max-width:22ch;letter-spacing:.005em}
+.valrows{margin-top:clamp(40px,5vw,60px);border-top:1px solid var(--ink)}
+.vrow{display:grid;grid-template-columns:110px 260px 1fr;gap:22px;align-items:start;padding:26px 2px;border-bottom:1px solid var(--hair)}
+.vrow .vn{font:700 44px/1 var(--disp);color:transparent;-webkit-text-stroke:1.3px var(--ink);opacity:.55}
+.vrow h4{font:600 21px var(--disp);text-transform:uppercase}
+.vrow h4 small{display:block;font:600 9px var(--mono);letter-spacing:.26em;color:var(--ultra);margin-bottom:6px}
+.vrow p{font-size:14.5px;opacity:.8;max-width:56ch}
+.pull{margin-top:clamp(44px,5vw,64px);background:var(--ink);color:var(--paper);padding:clamp(30px,4vw,52px);position:relative}
+.pull .pq{font:600 clamp(26px,3.6vw,44px)/1.15 var(--disp);text-transform:uppercase;max-width:24ch}
+.pull .pq b{color:var(--sun);font-weight:600}
+.pull .ps{margin-top:16px;font:500 10px var(--mono);letter-spacing:.26em;text-transform:uppercase;opacity:.6}
+@media(max-width:820px){.vrow{grid-template-columns:70px 1fr;gap:14px}.vrow p{grid-column:2}}
+@media(max-width:540px){.vrow{grid-template-columns:1fr}.vrow p{grid-column:1}}
+
+/* ================= 02 ЛОГОТИП ================= */
+.lock-stage{border:2px solid var(--ink);background:var(--white);min-height:300px;display:grid;place-items:center;padding:44px 24px;position:relative;
+ background-image:repeating-linear-gradient(0deg,transparent 0 23px,rgba(39,39,199,.08) 23px 24px),repeating-linear-gradient(90deg,transparent 0 23px,rgba(39,39,199,.08) 23px 24px)}
+.lock-stage .tick-l{position:absolute;font:500 8.5px var(--mono);letter-spacing:.16em;opacity:.55;text-transform:uppercase}
+.tl-t{top:10px;left:14px}.tl-b{bottom:10px;right:14px}
+.lockup{display:flex;align-items:center;gap:clamp(18px,3vw,32px)}
+.lockup .mk{width:clamp(76px,10vw,116px);height:auto}
+.lw{font:600 clamp(30px,4.6vw,54px)/1 var(--disp);text-transform:uppercase;letter-spacing:.02em}
+.lw b{color:var(--ultra);font-weight:600}
+.ltag{display:block;margin-top:9px;font:600 clamp(8px,1vw,10px) var(--mono);letter-spacing:.34em;text-transform:uppercase;opacity:.6}
+.spec-row{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}
+.spec{border:1.5px solid var(--ink);background:var(--white);padding:22px}
+.spec h5{font:600 10px var(--mono);letter-spacing:.26em;text-transform:uppercase;color:var(--ultra);margin-bottom:18px}
+.cs-box{position:relative;border:1.5px dashed var(--ultra);padding:36px;display:grid;place-items:center}
+.cs-box .x{position:absolute;font:600 8.5px var(--mono);color:var(--ultra);letter-spacing:.1em}
+.cs-box .x.t{top:9px;left:50%}.cs-box .x.b{bottom:9px;left:50%}.cs-box .x.l{left:9px;top:50%}.cs-box .x.r{right:9px;top:50%}
+.gridnote{margin-top:16px;font-size:13.5px;opacity:.75;line-height:1.7}
+.gridnote b{font-weight:600}
+.vars{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:22px}
+.vt{border:1.5px solid var(--ink);background:var(--white);padding:18px;display:flex;flex-direction:column;gap:16px;min-height:160px}
+.vt .vc{flex:1;display:grid;place-items:center}
+.vt small{font:600 8.5px var(--mono);letter-spacing:.2em;text-transform:uppercase;opacity:.6}
+.vt.ultra{background:var(--ultra)}
+.vt.ultra small{color:var(--paper);opacity:.85}
+.vt.mono-v .mk2{--mkc:#15161B;--mka:#15161B}
+.nos{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:22px}
+.no{position:relative;border:1.5px solid var(--ink);background:var(--white);padding:16px;display:flex;flex-direction:column;gap:14px;min-height:140px}
+.no .nc{flex:1;display:grid;place-items:center;overflow:hidden}
+.no small{font:600 8.5px var(--mono);letter-spacing:.18em;text-transform:uppercase;opacity:.62}
+.no .x{position:absolute;top:8px;right:8px;width:19px;height:19px;border-radius:50%;background:var(--block);color:var(--white);display:grid;place-items:center;font:600 10px var(--mono)}
+.no.sunbg{background:var(--sun)}
+@media(max-width:900px){.spec-row,.vars,.nos{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.spec-row,.vars,.nos{grid-template-columns:1fr}}
+
+/* ================= 03 ЦВЕТ ================= */
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.chip{border:1.5px solid var(--ink);background:var(--white);display:flex;flex-direction:column}
+.chip .cf{height:150px;background:var(--c);position:relative;border-bottom:1.5px solid var(--ink)}
+.chip .hole{position:absolute;top:12px;left:12px;width:13px;height:13px;border-radius:50%;background:var(--white);border:1.5px solid var(--ink)}
+.chip .cm{padding:15px 16px 17px}
+.chip .cn{font:600 17px var(--disp);text-transform:uppercase;letter-spacing:.02em}
+.chip .ch{font:600 11px var(--mono);letter-spacing:.1em;color:var(--ultra);margin:3px 0 9px}
+.chip .cu{font-size:12.5px;opacity:.72;line-height:1.55}
+.chip .ck{margin-top:10px;padding-top:9px;border-top:1px solid var(--hair);font:500 9px var(--mono);letter-spacing:.12em;opacity:.55;text-transform:uppercase}
+.ratio{display:flex;height:64px;border:1.5px solid var(--ink);margin-top:clamp(38px,4vw,50px);overflow:hidden}
+.ratio div{display:flex;align-items:flex-end;padding:9px 13px;font:600 9.5px var(--mono);letter-spacing:.18em;text-transform:uppercase}
+.ratio .r1{width:60%;background:var(--paper);border-right:1.5px solid var(--ink)}
+.ratio .r2{width:30%;background:var(--ink);color:var(--paper)}
+.ratio .r3{width:10%;background:var(--ultra);color:var(--paper);justify-content:center}
+.status-table{margin-top:clamp(38px,4vw,50px);border:1.5px solid var(--ink);background:var(--white)}
+.status-table .sr{display:grid;grid-template-columns:44px 170px 130px 1fr;gap:16px;align-items:center;padding:11px 18px;border-bottom:1px solid var(--hair);font-size:13px}
+.status-table .sr:last-child{border-bottom:none}
+.status-table .sq{width:26px;height:26px;border:1.5px solid var(--ink)}
+.status-table .sn{font-weight:600}
+.status-table .sh{font:600 11px var(--mono);letter-spacing:.08em;color:var(--ultra)}
+.status-table .su{opacity:.68;font-size:12.5px}
+.contr{margin-top:22px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.cp2{border:1.5px solid var(--ink);background:var(--white);display:flex;align-items:center;gap:12px;padding:11px 14px}
+.cp2 .smp{width:46px;height:34px;display:grid;place-items:center;font:600 15px var(--disp);border:1px solid var(--ink)}
+.cp2 .cr{font:500 10px var(--mono);letter-spacing:.04em;opacity:.7;flex:1}
+.cp2 .aa{font:600 9px var(--mono);background:var(--done);color:var(--white);padding:4px 7px;border:1px solid var(--ink)}
+.rules2{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:clamp(38px,4vw,50px)}
+.rules2 h5{font:600 12px var(--mono);letter-spacing:.28em;text-transform:uppercase;margin-bottom:16px;display:flex;gap:10px;align-items:center}
+.rules2 h5::before{content:"";width:11px;height:11px;border:1.5px solid var(--ink)}
+.rules2 .yes h5::before{background:var(--done)}
+.rules2 .no h5::before{background:var(--block)}
+.rules2 ul{list-style:none;display:grid;gap:11px}
+.rules2 li{font-size:14px;line-height:1.6;padding-left:20px;position:relative}
+.rules2 li::before{position:absolute;left:0;top:1px;font-family:var(--mono);font-weight:600;font-size:12px}
+.rules2 .yes li::before{content:"✓";color:var(--done)}
+.rules2 .no li::before{content:"✕";color:var(--block)}
+@media(max-width:900px){.chips{grid-template-columns:1fr 1fr}.contr{grid-template-columns:1fr}.rules2{grid-template-columns:1fr}.status-table .sr{grid-template-columns:34px 1fr 90px}.status-table .su{display:none}}
+@media(max-width:540px){.chips{grid-template-columns:1fr}}
+
+/* ================= 04 ШРИФТЫ ================= */
+.fsheet{border:1.5px solid var(--ink);background:var(--white);padding:clamp(22px,3vw,36px);margin-bottom:22px;display:grid;grid-template-columns:220px 1fr;gap:28px}
+.fsheet .big{font-size:clamp(84px,10vw,150px);line-height:.85}
+.fsheet .fn{font:600 11px var(--mono);letter-spacing:.26em;text-transform:uppercase;color:var(--ultra);margin-top:16px}
+.fsheet .fr{margin-top:8px;display:flex;flex-wrap:wrap;gap:7px}
+.fsheet .fr span{font:600 8.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;border:1px solid var(--ink);padding:4px 8px}
+.fsheet .fr .hl2{background:var(--sun)}
+.fsheet .abc{font-size:clamp(17px,2vw,23px);letter-spacing:.05em;line-height:1.7;word-break:break-word}
+.fsheet .fnote{margin-top:12px;font-size:13.5px;opacity:.75;max-width:62ch}
+.tscale{border-top:1.5px solid var(--ink);margin-top:8px}
+.ts-row{display:grid;grid-template-columns:150px 1fr 190px;gap:20px;align-items:center;padding:15px 2px;border-bottom:1px solid var(--hair)}
+.ts-row .tn{font:600 10px var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--ultra)}
+.ts-row .ts{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ts-row .tp{font:500 9.5px var(--mono);letter-spacing:.06em;opacity:.6;text-align:right;text-transform:uppercase}
+@media(max-width:860px){.fsheet{grid-template-columns:1fr}.ts-row{grid-template-columns:110px 1fr}.ts-row .tp{display:none}}
+
+/* ================= 05 ИНТЕРФЕЙС ================= */
+.board-static{border:2px solid var(--ink);background:var(--mist);padding:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.zcol{background:var(--paper);border:1.5px solid var(--ink);padding:12px;display:flex;flex-direction:column;gap:10px}
+.zhead{display:flex;align-items:center;gap:8px;font:600 9.5px var(--mono);letter-spacing:.2em;text-transform:uppercase;padding-bottom:9px;border-bottom:1.5px solid var(--ink)}
+.zhead i{width:10px;height:10px;border:1px solid var(--ink)}
+.zhead b{margin-left:auto;font:600 10px var(--mono);border:1px solid var(--ink);background:var(--white);padding:1px 8px}
+.tcard{background:var(--white);border:1.5px solid var(--ink);padding:12px 13px}
+.tcard .tag{display:inline-block;font:600 8px var(--mono);letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--ink);padding:3px 7px;margin:0 5px 8px 0;background:var(--tc,var(--mist))}
+.tcard h4{font-size:13.5px;line-height:1.4;font-weight:600;margin-bottom:9px}
+.tcard .tm{display:flex;align-items:center;gap:8px;font:500 9px var(--mono);opacity:.8}
+.tcard .av{width:21px;height:21px;border-radius:50%;display:grid;place-items:center;font:600 7.5px var(--mono);color:var(--white);border:1px solid var(--ink)}
+.tcard .av + .av{margin-left:-7px}
+.tcard .dl{margin-left:auto;border:1px solid var(--ink);padding:2px 7px;background:var(--white)}
+.tcard .dl.hot{background:var(--block);color:var(--white)}
+.tcard .pb{height:5px;border:1px solid var(--ink);background:var(--white);margin-top:9px}
+.tcard .pb i{display:block;height:100%;background:var(--ultra)}
+.tcard.done{border-color:var(--done)}
+.tcard.done .tag{background:var(--done);color:var(--white)}
+.anat{display:grid;grid-template-columns:360px 1fr;gap:clamp(26px,4vw,54px);align-items:center;margin-top:clamp(38px,4vw,52px);border:1.5px solid var(--ink);background:var(--white);padding:clamp(24px,4vw,44px)}
+.anat-card{position:relative;background:var(--paper);border:1.5px solid var(--ink);padding:16px;max-width:340px;margin:0 auto}
+.nums span{position:absolute;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font:600 10.5px var(--mono)}
+.n1{top:-11px;left:12px}.n2{top:34%;right:-11px}.n3{bottom:32px;left:-11px}.n4{bottom:-11px;right:26px}.n5{bottom:26%;left:-11px}
+.legend{display:grid;gap:13px}
+.legend div{display:grid;grid-template-columns:26px 1fr;gap:12px;font-size:13.5px;line-height:1.55;align-items:start}
+.legend b{width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font:600 10.5px var(--mono);margin-top:1px}
+.legend strong{font-weight:600}
+.uispec{margin-top:clamp(38px,4vw,52px);display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.uibox{border:1.5px solid var(--ink);background:var(--white);padding:24px}
+.uibox small{display:block;font:600 9.5px var(--mono);letter-spacing:.26em;text-transform:uppercase;color:var(--ultra);margin-bottom:18px}
+.urow{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.ui-btn{display:inline-flex;align-items:center;gap:8px;font:600 13.5px var(--text);padding:11px 20px;border:1.5px solid var(--ink);background:var(--white)}
+.ui-btn.prm{background:var(--ultra);color:var(--white)}
+.ui-btn.sun{background:var(--sun)}
+.ui-btn.gh{border-style:dashed;background:transparent}
+.ui-field{flex:1;min-width:210px;border:1.5px solid var(--ink);background:var(--paper);padding:11px 14px;font-size:13.5px;color:rgba(21,22,27,.55)}
+.ui-toggle{display:inline-flex;align-items:center;gap:10px;font-size:13px}
+.ui-toggle i{width:42px;height:23px;border:1.5px solid var(--ink);border-radius:999px;background:var(--mist);position:relative;flex-shrink:0}
+.ui-toggle i::after{content:"";position:absolute;top:2.5px;left:3px;width:15px;height:15px;border-radius:50%;background:var(--ink)}
+.ui-toggle.on i{background:var(--ultra)}
+.ui-toggle.on i::after{left:auto;right:3px;background:var(--white)}
+.dims{margin-top:18px;display:flex;gap:18px;flex-wrap:wrap;font:500 9px var(--mono);letter-spacing:.12em;text-transform:uppercase;opacity:.6}
+.dims span{display:flex;align-items:center;gap:6px}
+.dims span::before,.dims span::after{content:"";width:18px;border-top:1px solid var(--ink)}
+@media(max-width:900px){.board-static{grid-template-columns:1fr}.anat{grid-template-columns:1fr}.uispec{grid-template-columns:1fr}}
+
+/* ================= 06 ДВИЖЕНИЕ ================= */
+.film{border:2px solid var(--ink);background:var(--ink);padding:14px}
+.sprock{display:flex;justify-content:space-between;padding:2px 6px 10px}
+.sprock i{width:12px;height:9px;background:var(--paper);opacity:.85}
+.frames{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.frame{background:var(--paper);border:1px solid var(--ink);padding:12px}
+.frame .fb{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;min-height:96px}
+.fc{border:1px dashed rgba(21,22,27,.4);padding:5px;display:flex;flex-direction:column;gap:5px}
+.fc .dotc{height:10px;background:var(--mist);border:1px solid rgba(21,22,27,.3)}
+.fc .dotc.card{background:var(--sun);border-color:var(--ink)}
+.fc .dotc.fly2{background:var(--sun);border-color:var(--ink);transform:translateX(8px) rotate(8deg)}
+.frame .fl{margin-top:10px;font:600 8.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;opacity:.7}
+.frames-cap{padding:10px 6px 2px;font:500 8.5px var(--mono);letter-spacing:.22em;text-transform:uppercase;color:rgba(244,243,238,.6)}
+.curvebox{display:grid;grid-template-columns:1.2fr 1fr;gap:22px;margin-top:22px}
+.curve{border:1.5px solid var(--ink);background:var(--white);padding:22px}
+.curve svg{width:100%;height:auto}
+.curve .gl{stroke:var(--hair);stroke-width:1}
+.curve .diag{stroke:rgba(21,22,27,.35);stroke-dasharray:4 5;fill:none;stroke-width:1.3}
+.curve .cp{stroke:var(--ultra);stroke-width:2.6;fill:none;stroke-linecap:round}
+.curve .cp2{stroke:var(--block);stroke-width:2;fill:none}
+.curve .cl{margin-top:14px;font:600 9.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+.curve .cl b{color:var(--ultra)}
+.durtab{border:1.5px solid var(--ink);background:var(--white)}
+.durtab .dr{display:grid;grid-template-columns:96px 1fr;gap:14px;padding:13px 18px;border-bottom:1px solid var(--hair);font-size:13px;align-items:baseline}
+.durtab .dr:last-child{border-bottom:none}
+.durtab .d1{font:600 15px var(--mono);color:var(--ultra)}
+.mrules{margin-top:22px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.mr{border:1.5px solid var(--ink);background:var(--white);padding:18px}
+.mr .mn{font:600 9.5px var(--mono);letter-spacing:.22em;color:var(--ultra);text-transform:uppercase}
+.mr h4{font:600 17px var(--disp);text-transform:uppercase;margin:9px 0 7px}
+.mr p{font-size:12.5px;opacity:.75;line-height:1.6}
+@media(max-width:900px){.frames{grid-template-columns:1fr 1fr}.curvebox{grid-template-columns:1fr}.mrules{grid-template-columns:1fr}}
+@media(max-width:520px){.frames{grid-template-columns:1fr}}
+
+/* ================= 07 ГОЛОС ================= */
+.voice-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,4vw,48px)}
+.tonebar{margin-top:8px;margin-bottom:34px}
+.tonebar .bar{height:9px;border:1.5px solid var(--ink);background:linear-gradient(90deg,var(--mist),var(--sun));position:relative}
+.tonebar .mk{position:absolute;top:-8px;left:66%;width:3px;height:23px;background:var(--ink)}
+.tonebar .lbls{display:flex;justify-content:space-between;font:600 8.5px var(--mono);letter-spacing:.18em;text-transform:uppercase;opacity:.55;margin-top:8px}
+.vdesc{font-size:14.5px;line-height:1.75}
+.vdesc .mark{background:linear-gradient(transparent 58%,var(--sun) 58%);padding:0 2px}
+.vex{margin-top:22px;border:1.5px solid var(--ink);background:var(--white);padding:18px 20px;font-size:14px}
+.vex small{display:block;font:600 8.5px var(--mono);letter-spacing:.24em;text-transform:uppercase;color:var(--ultra);margin-bottom:8px}
+.dd2 h5{font:600 11px var(--mono);letter-spacing:.28em;text-transform:uppercase;margin-bottom:16px}
+.dd2 .yes h5{color:var(--done)}.dd2 .no h5{color:var(--block)}
+.dd2 .it{border:1.5px solid var(--ink);background:var(--white);padding:13px 16px;font-size:13.5px;margin-bottom:10px}
+.dd2 .no .it{border-style:dashed;text-decoration:line-through;text-decoration-color:var(--block);opacity:.7}
+.micros2{margin-top:clamp(38px,4vw,50px);display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.mc2{border:1.5px solid var(--ink);background:var(--white);padding:18px}
+.mc2 .ml{display:inline-block;font:600 8.5px var(--mono);letter-spacing:.22em;text-transform:uppercase;padding:4px 9px;color:var(--white);margin-bottom:12px}
+.mc2.ok .ml{background:var(--done)}.mc2.em .ml{background:var(--gray)}.mc2.er .ml{background:var(--block)}
+.mc2 p{font-size:13.5px;line-height:1.6}
+@media(max-width:860px){.voice-grid,.micros2{grid-template-columns:1fr}}
+
+/* ================= 08 НОСИТЕЛИ ================= */
+.carriers{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:20px}
+.carrier{border:1.5px solid var(--ink);background:var(--white);padding:22px;display:flex;flex-direction:column;min-height:270px}
+.carrier small{font:600 9px var(--mono);letter-spacing:.26em;text-transform:uppercase;color:var(--ultra);margin-bottom:20px}
+.carrier .cb{flex:1;display:grid;place-items:center}
+.poster{background:var(--ultra);color:var(--paper);width:100%;max-width:250px;aspect-ratio:1/1.35;display:flex;flex-direction:column;justify-content:space-between;padding:20px;box-shadow:6px 6px 0 rgba(21,22,27,.25)}
+.poster .pt{font:600 46px/0.95 var(--disp);text-transform:uppercase}
+.poster .pt b{color:var(--sun);font-weight:600}
+.poster .pb2{font:600 7.5px var(--mono);letter-spacing:.3em;text-transform:uppercase;opacity:.75}
+.icons{display:flex;align-items:center;gap:20px}
+.appic{border-radius:22%;background:var(--ultra);display:grid;place-items:center;border:1.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.appic svg{color:var(--paper);width:60%;height:60%;--mka:var(--sun)}
+.stickers2{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.stk{width:88px;height:88px;border-radius:50%;display:grid;place-items:center;text-align:center;font:600 9.5px var(--disp);letter-spacing:.06em;text-transform:uppercase;border:2px solid var(--ink);padding:8px;line-height:1.35}
+.sk1{background:var(--done);color:var(--white);transform:rotate(-7deg)}
+.sk2{background:var(--sun);transform:rotate(4deg) translateY(8px)}
+.sk3{background:var(--white);transform:rotate(-3deg)}
+.darkpanel{background:var(--ink);width:100%;padding:16px;display:grid;gap:9px}
+.darkpanel .du{border:1px solid rgba(244,243,238,.2);background:#1E1F26;color:var(--paper);padding:10px 13px;font-size:11px;display:flex;align-items:center;gap:10px}
+.darkpanel .du i{width:9px;height:9px;flex-shrink:0}
+.carriers-2{display:grid;grid-template-columns:1fr;gap:20px;margin-top:20px}
+.docstrip{border:1.5px solid var(--ink);background:var(--white);padding:22px;display:flex;gap:26px;align-items:center;flex-wrap:wrap}
+.docstrip .dsc{font:600 10px var(--mono);letter-spacing:.26em;text-transform:uppercase;color:var(--ultra)}
+.docstrip .dslist{display:flex;gap:12px;flex-wrap:wrap}
+.docstrip .dslist span{border:1px solid var(--ink);padding:8px 14px;font:500 10px var(--mono);letter-spacing:.1em;background:var(--paper)}
+@media(max-width:900px){.carriers{grid-template-columns:1fr}}
+
+/* ================= ПРИЛОЖЕНИЕ ================= */
+.toktab{border:1.5px solid var(--ink);background:var(--white)}
+.toktab .tr{display:grid;grid-template-columns:220px 180px 1fr;gap:16px;padding:11px 18px;border-bottom:1px solid var(--hair);font-size:12.5px;align-items:center}
+.toktab .tr:last-child{border-bottom:none}
+.toktab .tr.head{font:600 9px var(--mono);letter-spacing:.26em;text-transform:uppercase;background:var(--mist);color:var(--ink)}
+.toktab .t1{font:600 11.5px var(--mono);color:var(--ultra)}
+.toktab .t2{font:500 11.5px var(--mono)}
+.toktab .sw2{display:inline-block;width:13px;height:13px;border:1px solid var(--ink);margin-right:9px;vertical-align:-2px}
+@media(max-width:760px){.toktab .tr{grid-template-columns:1fr;gap:4px}.toktab .tr.head{display:none}}
+
+/* ================= ИМПРИНТ ================= */
+.imprint{background:var(--ink);color:var(--paper);margin-top:clamp(60px,8vw,100px);padding:clamp(56px,8vw,96px) 0 44px}
+.imp-mark{display:flex;align-items:center;gap:22px;margin-bottom:clamp(40px,5vw,64px)}
+.imp-mark svg{width:64px;height:64px;color:var(--paper)}
+.imp-mark .lw{font-size:clamp(26px,4vw,40px);color:var(--paper)}
+.imp-mark .lw b{color:var(--sun)}
+.imp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;border-top:1px solid rgba(244,243,238,.25);padding-top:34px}
+.imp-grid h6{font:600 9px var(--mono);letter-spacing:.28em;text-transform:uppercase;color:var(--sun);margin-bottom:12px}
+.imp-grid p{font-size:13px;line-height:1.75;opacity:.75}
+.imp-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;margin-top:54px;font:600 9px var(--mono);letter-spacing:.24em;text-transform:uppercase;opacity:.55}
+.imp-foot a{color:var(--sun)}
+@media(max-width:860px){.imp-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.imp-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- символы -->
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="kf-mark" viewBox="0 0 48 48">
+    <rect x="7"  y="18" width="8" height="22" rx="2.2" fill="var(--mkc,currentColor)"/>
+    <rect x="20" y="10" width="8" height="30" rx="2.2" fill="var(--mkc,currentColor)"/>
+    <rect x="33" y="22" width="8" height="18" rx="2.2" fill="var(--mkc,currentColor)"/>
+    <rect x="30.5" y="3.5" width="13" height="9.5" rx="2.2" fill="var(--mka,var(--sun,#FFCE1F))" transform="rotate(8 37 8.25)"/>
+  </symbol>
+  <symbol id="reg" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.4"/>
+    <path d="M12 1v22M1 12h22" stroke="currentColor" stroke-width="1.4"/>
+  </symbol>
+</svg>
+
+<div class="page">
+
+<!-- ========== ОБЛОЖКА ========== -->
+<section class="cover crop" id="s0">
+  <i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i>
+  <div class="folio">
+    <span>KanbanFlow® — документ идентичности</span>
+    <span class="fc">Обложка · 00</span>
+    <span>Лист 01 / 15</span>
+  </div>
+
+  <div class="cov-grid">
+    <div>
+      <div class="kick">Издание 4.0 · подписано 27.11.2026</div>
+      <h1 class="cov-title">
+        <span>Kanban</span><br>
+        <span class="l2">Flow</span> <span class="arr">→</span>
+      </h1>
+      <p class="cov-sub">Трекер задач для проектной команды. Правила знака, цвета, шрифта, движения и голоса — свёрстано как производственный стандарт.</p>
+      <div class="cov-meta">
+        <div><b>Формат</b><span>цифровой лист, без полей и без интерактива</span></div>
+        <div><b>Гарнитуры</b><span>Oswald · IBM Plex Sans · IBM Plex Mono</span></div>
+        <div><b>Краски</b><span>4 фирменные + 6 статусных, без градиентов</span></div>
+      </div>
+      <div class="stamp">В печать · ОТК №4 · 27.11.2026</div>
+    </div>
+
+    <figure>
+      <div class="draft">
+        <svg class="flight" viewBox="0 0 160 52" fill="none">
+          <path d="M6 40 C 60 44, 96 20, 138 12" stroke="#15161B" stroke-width="1.6" stroke-dasharray="3 5"/>
+          <path d="M128 8 l12 3 -8 9" fill="none" stroke="#15161B" stroke-width="1.6"/>
+        </svg>
+        <div class="draft-cols">
+          <div class="dcol">
+            <div class="dch"><span>01 · Бэклог</span><span>2</span></div>
+            <div class="dcard"><b>№ 011</b>Глоссарий статусов</div>
+            <div class="dcard"><b>№ 012</b>Лимиты WIP: исследование</div>
+          </div>
+          <div class="dcol">
+            <div class="dch"><span>02 · Очередь</span><span>1</span></div>
+            <div class="dcard"><b>№ 013</b>Шаблоны колонок</div>
+          </div>
+          <div class="dcol">
+            <div class="dch"><span>03 · В работе</span><span>0</span></div>
+            <div class="dcard ghost">место взлёта<br>карточки № 014</div>
+          </div>
+          <div class="dcol">
+            <div class="dch"><span>04 · Готово</span><span>1</span></div>
+            <div class="dcard fly"><b>№ 014</b>Релиз 3.0 — выкатить</div>
+          </div>
+        </div>
+        <div class="dim">4 колонки · шаг 16 · наклон карточки 8°</div>
+      </div>
+      <figcaption class="figcap">Рис. 00 — Поток задач, общий вид. Карточка № 014 в полёте.</figcaption>
+      <div class="regrow">
+        <svg><use href="#reg"/></svg><span>совмещение — проверено</span>
+        <svg><use href="#reg"/></svg><span>шкала — ниже</span>
+      </div>
+    </figure>
+  </div>
+
+  <div class="proof">
+    <div class="proof-cap">Цветовая шкала — проверочный оттиск</div>
+    <div class="proof-strip">
+      <div class="pf" style="background:#F4F3EE">Бумага · F4F3EE</div>
+      <div class="pf" style="background:#15161B;color:#F4F3EE">Графит · 15161B</div>
+      <div class="pf" style="background:#2727C7;color:#F4F3EE">Ультрамарин · 2727C7</div>
+      <div class="pf" style="background:#FFCE1F">Солнце · FFCE1F</div>
+      <div class="pf" style="background:#2FB56B;color:#F4F3EE">Готово · 2FB56B</div>
+      <div class="pf" style="background:#E8483F;color:#F4F3EE">Блок · E8483F</div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== СОДЕРЖАНИЕ ========== -->
+<section class="sheet" id="s-toc">
+  <div class="folio"><span>KanbanFlow — документ идентичности</span><span class="fc">Содержание</span><span>Лист 02 / 15</span></div>
+  <div class="kick">Оглавление</div>
+  <h2 class="st rise">Содер<span class="hl sun">жание</span></h2>
+  <div class="toc-list rise">
+    <a class="toc-row" href="#s1"><span class="n">01</span><span class="t">Платформа</span><span class="dots"></span><span class="pg">03</span></a>
+    <a class="toc-row" href="#s2"><span class="n">02</span><span class="t">Логотип</span><span class="dots"></span><span class="pg">04</span></a>
+    <a class="toc-row" href="#s3"><span class="n">03</span><span class="t">Цвет</span><span class="dots"></span><span class="pg">06</span></a>
+    <a class="toc-row" href="#s4"><span class="n">04</span><span class="t">Типографика</span><span class="dots"></span><span class="pg">08</span></a>
+    <a class="toc-row" href="#s5"><span class="n">05</span><span class="t">Интерфейс</span><span class="dots"></span><span class="pg">10</span></a>
+    <a class="toc-row" href="#s6"><span class="n">06</span><span class="t">Движение</span><span class="dots"></span><span class="pg">12</span></a>
+    <a class="toc-row" href="#s7"><span class="n">07</span><span class="t">Голос и тон</span><span class="dots"></span><span class="pg">13</span></a>
+    <a class="toc-row" href="#s8"><span class="n">08</span><span class="t">Носители</span><span class="dots"></span><span class="pg">14</span></a>
+    <a class="toc-row" href="#sA"><span class="n">А</span><span class="t">Приложение — токены</span><span class="dots"></span><span class="pg">15</span></a>
+  </div>
+  <p class="toc-note rise">Документ статичен по решению арт-дирекции: всё, что требует внимания, уже <span class="mark">зафиксировано на листе</span>. Живая версия с интерактивом — издание 3.0.</p>
+  <div class="sheetend"><span>Утв. 27.11.2026</span><span>KanbanFlow · изд. 4.0</span></div>
+</section>
+
+<!-- ========== 01 ПЛАТФОРМА ========== -->
+<section class="sheet" id="s1">
+  <div class="folio"><span>KanbanFlow — документ идентичности</span><span class="fc">01 / Платформа</span><span>Лист 03 / 15</span></div>
+  <div class="shead rise">
+    <div class="bnum">01</div>
+    <div class="kick">Манифест · ценности · характер</div>
+    <h2 class="st">Платформа <span class="hl">бренда</span></h2>
+  </div>
+  <p class="manif rise">Проекты теряют фокус — по одной задаче. Мы возвращаем командам <span class="hl sun">поток</span>: задача видна, шаг понятен, релиз заслужен.</p>
+
+  <div class="valrows rise">
+    <div class="vrow">
+      <div class="vn">01</div>
+      <h4><small>Ценность первая</small>Поток</h4>
+      <p>Задача движется слева направо и не застревает. Если застряла — это видно всей доске, а не одному человеку. Бренд повторяет это правило во всём: в интерфейсе, текстах, анимации.</p>
+    </div>
+    <div class="vrow">
+      <div class="vn">02</div>
+      <h4><small>Ценность вторая</small>Ясность</h4>
+      <p>Один взгляд на доску заменяет созвон. Статусы честные, дедлайны настоящие, прогресс считается из чек-листа, а не вводится вручную.</p>
+    </div>
+    <div class="vrow">
+      <div class="vn">03</div>
+      <h4><small>Ценность третья</small>Ритм</h4>
+      <p>Спринты — как дыхание: вдох, выдох, ретроспектива. Интерфейс подчёркивает цикл, а не пугает бесконечностью.</p>
+    </div>
+    <div class="vrow">
+      <div class="vn">04</div>
+      <h4><small>Ценность четвёртая</small>Доверие</h4>
+      <p>Мы не следим за людьми — мы подсвечиваем прогресс. Никаких красных счётчиков «кто отстаёт» и никаких уведомлений в полночь.</p>
+    </div>
+  </div>
+
+  <div class="pull rise">
+    <div class="pq">Больше <b>движения</b> — меньше отчётов.</div>
+    <div class="ps">Принцип-девиз · используется в презентациях и на мерче</div>
+  </div>
+  <div class="sheetend"><span>01 / Платформа</span><span>Лист 03</span></div>
+</section>
+
+<!-- ========== 02 ЛОГОТИП ========== -->
+<section class="sheet" id="s2">
+  <div class="folio"><span>KanbanFlow — документ идентичности</span><span class="fc">02 / Логотип</span><span>Лист 04 / 15</span></div>
+  <div class="shead rise">
+    <div class="bnum">02</div>
+    <div class="kick">Знак · логотип · охранное поле</div>
+    <h2 class="st">Лого<span class="hl">тип</span></h2>
+    <p class="lede">Знак — три колонки доски и карточка в полёте. Она только что перелетела в «Готово»: момент, ради которого собирается команда.</p>
+  </div>
+
+  <figure class="rise">
+    <div class="lock-stage">
+      <span class="tick-l tl-t">Рис. 01 · основной логотип · масштаб 1:1</span>
+      <span class="tick-l tl-b">сетка 8 px · скругление 2.2</span>
+      <div class="lockup">
+        <svg class="mk"><use href="#kf-mark"/></svg>
+        <div>
+          <span class="lw">Kanban<b>Flow</b></span>
+          <span class="ltag">трекер задач для проектной команды</span>
+        </div>
+      </div>
+    </div>
+    <figcaption class="figcap">Рис. 01 — Основной логотип. Колонки — графит, карточка в полёте — солнце.</figcaption>
+  </figure>
+
+  <div class="spec-row rise">
+    <div class="spec">
+      <h5>Рис. 02 · Охранное поле</h5>
+      <div class="cs-box">
+        <span class="x t">1x</span><span class="x b">1x</span><span class="x l">1x</span><span class="x r">1x</span>
+        <svg style="width:88px"><use href="#kf-mark"/></svg>
+      </div>
+      <p class="gridnote">Охранное поле со всех сторон равно высоте колонки знака — <b>1x</b>. Внутри поля не размещается ни один посторонний элемент.</p>
+    </div>
+    <div class="spec">
+      <h5>Рис. 03 · Сетка построения</h5>
+      <div class="cs-box" style="border-style:solid;border-color:var(--hair);background-image:repeating-linear-gradient(0deg,transparent 0 11px,rgba(39,39,199,.12) 11px 12px),repeating-linear-gradient(90deg,transparent 0 11px,rgba(39,39,199,.12) 11px 12px)">
+        <svg style="width:88px"><use href="#kf-mark"/></svg>
+      </div>
+      <p class="gridnote">Поле 48×48, шаг 1. Колонки — ширина <b>8</b>, зазор <b>5</b>. Карточка в полёте наклонена на <b>8°</b> — достаточно для движения, мало для неустойчивости.</p>
+    </div>
+  </div>
+
+  <h3 class="kick" style="margin-top:40px">Версии применения</h3>
+  <div class="vars rise">
+    <div class="vt"><div class="vc"><svg class="mk2" style="width:64px"><use href="#kf-mark"/></svg></div><small>Основная · на бумаге</small></div>
+    <div class="vt ultra"><div class="vc"><svg style="width:64px;--mkc:#F4F3EE;--mka:#FFCE1F"><use href="#kf-mark"/></svg></div><small>Инверсия · на ультрамарине</small></div>
+    <div class="vt mono-v"><div class="vc"><svg class="mk2" style="width:64px"><use href="#kf-mark"/></svg></div><small>Монохром · печать в 1 краску</small></div>
+    <div class="vt"><div class="vc"><svg style="width:52px;--mkc:#2727C7"><use href="#kf-mark"/></svg></div><small>Только знак · от 24 px</small></div>
+  </div>
+
+  <h3 class="kick" style="margin-top:40px">Запрещено</h3>
+  <div class="nos rise">
+    <div class="no"><span class="x">✕</span><div class="nc"><svg style="width:58px;transform:scaleX(1.5)"><use href="#kf-mark"/></svg></div><small>Не растягивать</small></div>
+    <div class="no"><span class="x">✕</span><div class="nc"><svg style="width:58px;--mkc:#2FB56B;--mka:#E8483F"><use href="#kf-mark"/></svg></div><small>Не перекрашивать колонки</small></div>
+    <div class="no"><span class="x">✕</span><div class="nc"><svg style="width:58px;transform:rotate(-16deg)"><use href="#kf-mark"/></svg></div><small>Не поворачивать</small></div>
+    <div class="no sunbg"><span class="x">✕</span><div class="nc"><svg style="width:58px;--mkc:#F4F3EE;--mka:#F4F3EE"><use href="#kf-mark"/></svg></div><small style="opacity:.85">Не ставить на акцентный цвет</small></div>
+  </div>
+  <div class="sheetend"><span>02 / Логотип</span><span>Лист 04–05</span></div>
+</section>
+
+<!-- ========== 03 ЦВЕТ ========== -->
+<section class="sheet" id="s3">
+  <div class="folio"><span>KanbanFlow — документ идентичности</span><span class="fc">03 / Цвет</span><span>Лист 06 / 15</span></div>
+  <div class="shead rise">
+    <div class="bnum">03</div>
+    <div class="kick">Палитра · пропорции · контраст</div>
+    <h2 class="st">Цвет <span class="hl">и краска</span></h2>
+    <p class="lede">Холодный станковый набор: бумага, графит и ультрамарин с одним жёлтым сигналом. Ультрамарин — цвет действия; солнце — цвет момента, когда задача долетела.</p>
+  </div>
+
+  <div class="chips rise">
+    <div class="chip"><div class="cf" style="--c:#F4F3EE"><span class="hole"></span></div><div class="cm"><div class="cn">Бумага</div><div class="ch mono">#F4F3EE</div><div class="cu">Фон, воздух, негатив. Присутствует на 60% каждой полосы.</div><div class="ck">RGB 244 243 238 · CMYK 0 0 4 4</div></div></div>
+    <div class="chip"><div class="cf" style="--c:#15161B"><span class="hole"></span></div><div class="cm"><div class="cn">Графит</div><div class="ch mono">#15161B</div><div class="cu">Текст, линейки, контуры карточек. Не чистый чёрный.</div><div class="ck">RGB 21 22 27 · CMYK 75 65 55 85</div></div></div>
+    <div class="chip"><div class="cf" style="--c:#2727C7"><span class="hole"></span></div><div class="cm"><div class="cn">Ультрамарин</div><div class="ch mono">#2727C7</div><div class="cu">Кнопки, активные карточки, ссылки и заголовки-маркеры.</div><div class="ck">RGB 39 39 199 · CMYK 95 90 0 0</div></div></div>
+    <div class="chip"><div class="cf" style="--c:#FFCE1F"><span class="hole"></span></div><div class="cm"><div class="cn">Солнце</div><div class="ch mono">#FFCE1F</div><div class="cu">Карточка в полёте, выделения, торжественные события.</div><div class="ck">RGB 255 206 31 · CMYK 0 18 95 0</div></div></div>
+  </div>
+
+  <div class="ratio rise"><div class="r1">Бумага · 60%</div><div class="r2">Графит · 30%</div><div class="r3">10%</div></div>
+
+  <div class="status-table rise">
+    <div class="sr" style="background:var(--mist)"><span></span><span class="sn" style="font:600 9px var(--mono);letter-spacing:.26em;text-transform:uppercase">Статус</span><span class="sh" style="font:600 9px var(--mono);letter-spacing:.26em">Токен</span><span class="su" style="font:600 9px var(--mono);letter-spacing:.26em;text-transform:uppercase;opacity:1">Назначение</span></div>
+    <div class="sr"><span class="sq" style="background:#9B9B92"></span><span class="sn">Бэклог</span><span class="sh">#9B9B92</span><span class="su">Отложенное, не потерянное</span></div>
+    <div class="sr"><span class="sq" style="background:#5A64E8"></span><span class="sn">Очередь</span><span class="sh">#5A64E8</span><span class="su">К выполнению в текущем спринте</span></div>
+    <div class="sr"><span class="sq" style="background:#FFC531"></span><span class="sn">В работе</span><span class="sh">#FFC531</span><span class="su">Активные карточки, лимит 3 на человека</span></div>
+    <div class="sr"><span class="sq" style="background:#A566E8"></span><span class="sn">Ревью</span><span class="sh">#A566E8</span><span class="su">Ждёт вторую пару глаз</span></div>
+    <div class="sr"><span class="sq" style="background:#2FB56B"></span><span class="sn">Готово</span><span class="sh">#2FB56B</span><span class="su">Закрыто и проверено</span></div>
+    <div class="sr"><span class="sq" style="background:#E8483F"></span><span class="sn">Блок</span><span class="sh">#E8483F</span><span class="su">Застряло; видно всей доске</span></div>
+  </div>
+
+  <div class="contr rise">
+    <div class="cp2"><span class="smp" style="background:#F4F3EE;color:#15161B">Aa</span><span class="cr">график / бумага · 16.4:1</span><span class="aa">AAA</span></div>
+    <div class="cp2"><span class="smp" style="background:#2727C7;color:#F4F3EE">Aa</span><span class="cr">бумага / ультрамарин · 8.6:1</span><span class="aa">AAA</span></div>
+    <div class="cp2"><span class="smp" style="background:#15161B;color:#FFCE1F">Aa</span><span class="cr">солнце / графит · 12.1:1</span><span class="aa">AAA</span></div>
+  </div>
+
+  <div class="rules2 rise">
+    <div class="yes">
+      <h5>Можно</h5>
+      <ul>
+        <li>Ультрамарин — только действие: кнопка, активная карточка, ссылка.</li>
+        <li>Солнце — сигналы и торжество: летящая карточка, выделение в тексте.</li>
+        <li>Статусные цвета живут в малом: тегах, точках, левых линейках карточек.</li>
+      </ul>
+    </div>
+    <div class="no">
+      <h5>Нельзя</h5>
+      <ul>
+        <li>Больше 10% ультрамарина на лист — акцент теряет силу.</li>
+        <li>Градиенты в любой форме: поток — сплошной цвет.</li>
+        <li>Статусный цвет на длинном тексте — только слова-ярлыки.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="sheetend"><span>03 / Цвет</span><span>Лист 06–07</span></div>
+</section>
+
+<!-- ========== 04 ТИПОГРАФИКА ========== -->
+<section class="sheet" id="s4">
+  <div class="folio"><span>KanbanFlow — документ идентичности</span><span class="fc">04 / Типографика</span><span>Лист 08 / 15</span></div>
+  <div class="shead rise">
+    <div class="bnum">04</div>
+    <div class="kick">Гарнитуры · шкала · образцы</div>
+    <h2 class="st">Типогра<span class="hl">фика</span></h2>
+    <p class="lede">Плакатная акциденция, станковый текст и технический моноширинный. Три голоса, одна кириллица, ноль капителей без причины.</p>
+  </div>
+
+  <div class="fsheet rise">
+    <div>
+      <div class="big" style="font-family:var(--disp);font-weight:600">Аа</div>
+      <div class="fn">Oswald</div>
+      <div class="fr"><span class="hl2">Акцидентный</span><span>Заголовки</span><span>Верхний регистр</span><span>500–700</span></div>
+    </div>
+    <div>
+      <div class="abc" style="font-family:var(--disp);font-weight:500;text-transform:uppercase">АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ · 0123456789 →✓</div>
+      <p class="fnote">Узкий плакатный гротеск для заголовков, номеров листов и крупных цифр. Всегда в верхнем регистре, межбуквенный +0,5%. В сплошном тексте не используется — слишком громкий.</p>
+    </div>
+  </div>
+
+  <div class="fsheet rise">
+    <div>
+      <div class="big" style="font-family:var(--text);font-weight:600">Аа</div>
+      <div class="fn">IBM Plex Sans</div>
+      <div class="fr"><span class="hl2">Наборный</span><span>Интерфейс</span><span>Тексты</span><span>400–600</span></div>
+    </div>
+    <div>
+      <div class="abc" style="font-family:var(--text)">АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ · абвгдеёжзийклмнопрстуфхцчшщъыьэюя · 0123456789</div>
+      <p class="fnote">Основной текст продукта: карточки, описания, письма. Читается с 12 px, дружит с плотными сетками. Курсив разрешён только для цитат и примечаний на полях.</p>
+    </div>
+  </div>
+
+  <div class="fsheet rise">
+    <div>
+      <div class="big" style="font-family:var(--mono);font-weight:600">Аа</div>
+      <div class="fn">IBM Plex Mono</div>
+      <div class="fr"><span class="hl2">Технический</span><span>Токены</span><span>Колонтитулы</span><span>400–600</span></div>
+    </div>
+    <div>
+      <div class="abc" style="font-family:var(--mono)">АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ · абвгд · 0123456789 · #{}=</div>
+      <p class="fnote">Колонтитулы, подписи рисунков, хексы, даты и счётчики. Всегда с разрядкой +20%, если это метка раздела. Номера листов набираются только этим шрифтом.</p>
+    </div>
+  </div>
+
+  <h3 class="kick" style="margin-top:36px">Шкала набора</h3>
+  <div class="tscale rise">
+    <div class="ts-row"><span class="tn">Плакат</span><span class="ts" style="font:600 clamp(34px,5vw,64px)/1.05 var(--disp);text-transform:uppercase">Поток</span><span class="tp">Oswald 600 · 96/96</span></div>
+    <div class="ts-row"><span class="tn">Заголовок 1</span><span class="ts" style="font:600 clamp(26px,3.4vw,42px)/1.1 var(--disp);text-transform:uppercase">Спринт 14</span><span class="tp">Oswald 600 · 56/60</span></div>
+    <div class="ts-row"><span class="tn">Заголовок 2</span><span class="ts" style="font:600 clamp(20px,2.4vw,28px)/1.15 var(--disp);text-transform:uppercase">Релиз в пятницу</span><span class="tp">Oswald 500 · 34/38</span></div>
+    <div class="ts-row"><span class="tn">Подзаголовок</span><span class="ts" style="font:600 18px/1.3 var(--text)">Ретроспектива команды</span><span class="tp">Plex Sans 600 · 22/28</span></div>
+    <div class="ts-row"><span class="tn">Текст</span><span class="ts" style="font:400 15px/1.65 var(--text)">Задача видна, шаг понятен, результат заслужен.</span><span class="tp">Plex Sans 400 · 15/25</span></div>
+    <div class="ts-row"><span class="tn">Служебный</span><span class="ts" style="font:500 12px/1.6 var(--text)">Обновлено 2 минуты назад · ДС</span><span class="tp">Plex Sans 500 · 13/18</span></div>
+    <div class="ts-row"><span class="tn">Моно</span><span class="ts" style="font:500 11px/1.6 var(--mono)">#2727C7 · ЛИСТ 08 / 15 · 27.11.2026</span><span class="tp">Plex Mono 500 · 11/16</span></div>
+  </div>
+  <div class="sheetend"><span>04 / Типографика</span><span>Лист 08–09</span></div>
+</section>
+
+<!-- ========== 05 ИНТЕРФЕЙС ========== -->
+<section class="sheet" id="s5">
+  <div class="folio"><span>KanbanFlow — документ идентичности</span><span class="fc">05 / Интерфейс</span><span>Лист 10 / 15</span></div>
+  <div class="shead rise">
+    <div class="bnum">05</div>
+    <div class="kick">Карточка · колонка · доска</div>
+    <h2 class="st">Интер<span class="hl">фейс</span></h2>
+    <p class="lede">Атом продукта — карточка задачи. Всё остальное: колонка, доска, отчёт — лишь оправы для её движения слева направо.</p>
+  </div>
+
+  <figure class="rise">
+    <div class="board-static">
+      <div class="zcol">
+        <div class="zhead"><i style="background:var(--queue)"></i>Очередь <b>2</b></div>
+        <div class="tcard"><span class="tag" style="--tc:var(--mist)">Контент</span><h4>Написать письма онбординга</h4><div class="tm"><span class="av" style="background:var(--ink)">ОП</span><span class="dl mono">01 дек</span></div></div>
+        <div class="tcard"><span class="tag" style="--tc:#DDE0FB">Маркетинг</span><h4>Собрать лендинг к запуску 4.0</h4><div class="tm"><span class="av" style="background:var(--ultra)">АМ</span><span class="dl mono">28 ноя</span></div><div class="pb"><i style="width:25%"></i></div></div>
+      </div>
+      <div class="zcol">
+        <div class="zhead"><i style="background:var(--work)"></i>В работе <b>2</b></div>
+        <div class="tcard"><span class="tag" style="--tc:var(--sun)">Срочно</span><h4>Починить баг № 241: счётчик колонок</h4><div class="tm"><span class="av" style="background:var(--queue)">ДК</span><span class="dl hot mono">сегодня</span></div><div class="pb"><i style="width:70%"></i></div></div>
+        <div class="tcard"><span class="tag" style="--tc:#DDE0FB">Дизайн</span><h4>Ревью дизайн-системы с командой</h4><div class="tm"><span class="av" style="background:var(--ultra)">АМ</span><span class="av" style="background:var(--ink)">+1</span><span class="dl mono">29 ноя</span></div></div>
+      </div>
+      <div class="zcol">
+        <div class="zhead"><i style="background:var(--done)"></i>Готово <b>2</b></div>
+        <div class="tcard done"><span class="tag">Готово ✓</span><h4>Провести демо для клиента «Северо-запад»</h4><div class="tm"><span class="av" style="background:var(--ink)">ОП</span><span class="dl mono">26 ноя</span></div></div>
+        <div class="tcard done"><span class="tag">Готово ✓</span><h4>Ретро спринта 13: договорились о лимитах</h4><div class="tm"><span class="av" style="background:var(--done)">ВС</span><span class="dl mono">25 ноя</span></div></div>
+      </div>
+    </div>
+    <figcaption class="figcap">Рис. 04 — Доска спринта, эталонная композиция. Скругление карточек — 0: угол держит линию сетки.</figcaption>
+  </figure>
+
+  <div class="anat rise">
+    <div class="anat-card">
+      <div class="nums"><span class="n1">1</span><span class="n2">2</span><span class="n3">3</span><span class="n4">4</span><span class="n5">5</span></div>
+      <span class="tag" style="--tc:var(--mist);font:600 8px var(--mono);letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--ink);display:inline-block;padding:3px 7px;margin-bottom:8px">Маркетинг</span>
+      <h4 style="font-size:15px;font-weight:600;line-height:1.4;margin-bottom:10px">Онбординг: письмо для новых команд</h4>
+      <div class="tm" style="display:flex;align-items:center;gap:8px;font:500 9px var(--mono)">
+        <span class="av" style="width:21px;height:21px;border-radius:50%;background:var(--ultra);color:#fff;display:grid;place-items:center;border:1px solid var(--ink)">АМ</span>
+        <span class="av" style="width:21px;height:21px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;border:1px solid var(--ink);margin-left:-7px">+2</span>
+        <span class="dl" style="margin-left:auto;border:1px solid var(--ink);padding:2px 7px;background:var(--block);color:#fff">27 ноя</span>
+      </div>
+      <div class="pb" style="height:5px;border:1px solid var(--ink);background:var(--white);margin-top:10px"><i style="display:block;height:100%;width:62%;background:var(--ultra)"></i></div>
+      <div style="font:500 9px var(--mono);opacity:.6;margin-top:7px">чек-лист 5/8</div>
+    </div>
+    <div class="legend">
+      <div><b>1</b><span><strong>Название.</strong> Глагол и результат: «Собрать лендинг», а не «Работа над лендингом».</span></div>
+      <div><b>2</b><span><strong>Теги.</strong> Не больше двух; цвет — смысловой, не декоративный.</span></div>
+      <div><b>3</b><span><strong>Дедлайн.</strong> Настоящий. За день до срока плашка становится блокирующе-красной.</span></div>
+      <div><b>4</b><span><strong>Люди.</strong> До трёх аватаров, дальше «+N». Владелец задачи всегда первый.</span></div>
+      <div><b>5</b><span><strong>Прогресс.</strong> Считается из чек-листа автоматически. Вручную не вводится никогда.</span></div>
+    </div>
+  </div>
+
+  <div class="uispec rise">
+    <div class="uibox">
+      <small>Рис. 05 · Кнопки</small>
+      <div class="urow">
+        <span class="ui-btn prm">Создать задачу</span>
+        <span class="ui-btn">Открыть доску</span>
+        <span class="ui-btn sun">Релиз!</span>
+        <span class="ui-btn gh">Отмена</span>
+      </div>
+      <div class="dims"><span>высота 40</span><span>радиус 0</span><span>обводка 1.5</span></div>
+    </div>
+    <div class="uibox">
+      <small>Рис. 06 · Поле и переключатель</small>
+      <div class="urow" style="margin-bottom:14px">
+        <span class="ui-field">Название задачи…</span>
+      </div>
+      <div class="urow">
+        <span class="ui-toggle"><i></i>Авто-архивация — выкл</span>
+        <span class="ui-toggle on"><i></i>Авто-архивация — вкл</span>
+      </div>
+      <div class="dims"><span>поле 40</span><span>фокус: обводка 2 ультрамарин</span></div>
+    </div>
+  </div>
+  <div class="sheetend"><span>05 / Интерфейс</span><span>Лист 10–11</span></div>
+</section>
+
+<!-- ========== 06 ДВИЖЕНИЕ ========== -->
+<section class="sheet" id="s6">
+  <div class="folio"><span>KanbanFlow — документ идентичности</span><span class="fc">06 / Движение</span><span>Лист 12 / 15</span></div>
+  <div class="shead rise">
+    <div class="bnum">06</div>
+    <div class="kick">Раскадровка · кривые · длительности</div>
+    <h2 class="st">Дви<span class="hl">жение</span></h2>
+    <p class="lede">Каждое перемещение отвечает на вопрос «что произошло?». Раскадровка ниже — эталон перелёта карточки между колонками.</p>
+  </div>
+
+  <figure class="rise">
+    <div class="film">
+      <div class="sprock"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="frames">
+        <div class="frame"><div class="fb"><div class="fc"><div class="dotc"></div><div class="dotc"></div></div><div class="fc"><div class="dotc"></div></div><div class="fc"><div class="dotc card"></div></div></div><div class="fl">Ф1 · 0 мс · покой</div></div>
+        <div class="frame"><div class="fb"><div class="fc"><div class="dotc"></div><div class="dotc"></div></div><div class="fc"><div class="dotc"></div></div><div class="fc"><div class="dotc card" style="transform:translateX(4px) rotate(3deg)"></div></div></div><div class="fl">Ф2 · 120 мс · отрыв</div></div>
+        <div class="frame"><div class="fb"><div class="fc"><div class="dotc"></div><div class="dotc"></div></div><div class="fc"><div class="dotc"></div></div><div class="fc"><div class="dotc fly2"></div></div></div><div class="fl">Ф3 · 240 мс · полёт</div></div>
+        <div class="frame"><div class="fb"><div class="fc"><div class="dotc"></div><div class="dotc"></div></div><div class="fc"><div class="dotc"></div></div><div class="fc"><div class="dotc card"></div></div></div><div class="fl">Ф4 · 480 мс · готово ✓</div></div>
+      </div>
+      <div class="frames-cap">Рис. 07 — эталонная раскадровка перелёта · масштаб покадровый</div>
+      <div class="sprock" style="padding-top:10px"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </figure>
+
+  <div class="curvebox rise">
+    <figure class="curve">
+      <svg viewBox="0 0 200 140">
+        <line class="gl" x1="0" y1="35" x2="200" y2="35"/><line class="gl" x1="0" y1="70" x2="200" y2="70"/><line class="gl" x1="0" y1="105" x2="200" y2="105"/>
+        <line class="gl" x1="50" y1="0" x2="50" y2="140"/><line class="gl" x1="100" y1="0" x2="100" y2="140"/><line class="gl" x1="150" y1="0" x2="150" y2="140"/>
+        <path class="diag" d="M0,140 L200,0"/>
+        <path class="cp" d="M0,140 C40,28 40,0 200,0"/>
+        <path class="cp2" d="M0,140 C68,-78 128,0 200,0" opacity=".0"/>
+      </svg>
+      <figcaption class="cl"><b>standard</b> · cubic-bezier(.2,.8,.2,1) · перелёты карточек</figcaption>
+    </figure>
+    <div class="durtab">
+      <div class="dr"><span class="d1">120 мс</span><span>hover, чипы, переключатели — отклик на прикосновение</span></div>
+      <div class="dr"><span class="d1">240 мс</span><span>перелёт карточки между колонками, смена статуса</span></div>
+      <div class="dr"><span class="d1">480 мс</span><span>смена экранов, праздничные состояния «пружинкой»</span></div>
+      <div class="dr"><span class="d1">∞ — нет</span><span>бесконечные пульсации и вращения запрещены</span></div>
+      <div class="dr"><span class="d1" style="color:var(--block)">linear</span><span>запрещён: так двигается лифт, а не задача</span></div>
+    </div>
+  </div>
+
+  <div class="mrules rise">
+    <div class="mr"><span class="mn">Правило 01</span><h4>Путь важнее скорости</h4><p>Карточка всегда летит слева направо. Обратное движение — только отмена, и выглядит она иначе.</p></div>
+    <div class="mr"><span class="mn">Правило 02</span><h4>Быстро, но не резко</h4><p>Диапазон 120–480 мс: мгновенный отклик, мягкое завершение, никакого ожидания.</p></div>
+    <div class="mr"><span class="mn">Правило 03</span><h4>Сначала смысл</h4><p>Если анимация не объясняет событие — её нет. Декор живёт только на обложках.</p></div>
+  </div>
+  <div class="sheetend"><span>06 / Движение</span><span>Лист 12</span></div>
+</section>
+
+<!-- ========== 07 ГОЛОС ========== -->
+<section class="sheet" id="s7">
+  <div class="folio"><span>KanbanFlow — документ идентичности</span><span class="fc">07 / Голос и тон</span><span>Лист 13 / 15</span></div>
+  <div class="shead rise">
+    <div class="bnum">07</div>
+    <div class="kick">Тон · примеры · микрокопирайт</div>
+    <h2 class="st">Голос <span class="hl">и тон</span></h2>
+  </div>
+
+  <div class="voice-grid rise">
+    <div>
+      <div class="tonebar">
+        <div class="bar"><span class="mk"></span></div>
+        <div class="lbls"><span>сухой канцелярит</span><span>панибратство</span></div>
+      </div>
+      <p class="vdesc">Мы говорим как спокойный лид: коротко, по делу, с уважением к чужому времени. Двигаем карточки, а не нервы. Ирония — по делу, эмодзи — редко, восклицательный знак — <span class="mark">один на всё письмо</span>. Если хвалим — говорим почему: «за 9 дней», «на 2 часа раньше».</p>
+      <div class="vex"><small>Подпись тона</small>«Спринт 14 закрыт за 9 дней — это рекорд команды. Отдыхайте, доска подождёт.»</div>
+    </div>
+    <div class="dd2">
+      <div class="yes">
+        <h5>✓ Так говорим</h5>
+        <div class="it">«Онбординг» готов — позовите ревью.</div>
+        <div class="it">Дедлайн был вчера. Что мешает?</div>
+        <div class="it">Доска пуста. Спланируем спринт?</div>
+        <div class="it">Не получилось синхронизировать. Пробуем ещё раз.</div>
+      </div>
+      <div class="no" style="margin-top:22px">
+        <h5>✕ Так — никогда</h5>
+        <div class="it">Ваша задача была успешно завершена системой.</div>
+        <div class="it">ВНИМАНИЕ! ОБНАРУЖЕНА ПРОСРОЧКА!</div>
+        <div class="it">Нет данных для отображения.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="micros2 rise">
+    <div class="mc2 ok"><span class="ml">Успех</span><p>Спринт 14 закрыт за 9 дней — это рекорд команды.</p></div>
+    <div class="mc2 em"><span class="ml">Пусто</span><p>Здесь пока тихо. Перетащите первую карточку — и начнётся поток.</p></div>
+    <div class="mc2 er"><span class="ml">Ошибка</span><p>Связь прервалась. Данные в безопасности — попробуем снова через минуту?</p></div>
+  </div>
+  <div class="sheetend"><span>07 / Голос и тон</span><span>Лист 13</span></div>
+</section>
+
+<!-- ========== 08 НОСИТЕЛИ ========== -->
+<section class="sheet" id="s8">
+  <div class="folio"><span>KanbanFlow — документ идентичности</span><span class="fc">08 / Носители</span><span>Лист 14 / 15</span></div>
+  <div class="shead rise">
+    <div class="bnum">08</div>
+    <div class="kick">Плакат · иконка · стикеры · тёмная тема</div>
+    <h2 class="st">Носи<span class="hl">тели</span></h2>
+    <p class="lede">Главный носитель бренда — сама доска. Всё вокруг неё наследует сетку: бумага, линейки, прямые углы и одна карточка в полёте.</p>
+  </div>
+
+  <div class="carriers rise">
+    <div class="carrier">
+      <small>Рис. 08 · Плакат А2</small>
+      <div class="cb">
+        <div class="poster">
+          <div class="pb2">KanbanFlow · внутренние мероприятия</div>
+          <div class="pt">Поток —<br>это <b>метод</b><br>→</div>
+          <div class="pb2">Спринт · релиз · ретро — 27.11.2026</div>
+        </div>
+      </div>
+    </div>
+    <div class="carrier">
+      <small>Рис. 09 · Иконка приложения</small>
+      <div class="cb">
+        <div class="icons">
+          <div class="appic" style="width:104px;height:104px"><svg><use href="#kf-mark"/></svg></div>
+          <div class="appic" style="width:58px;height:58px"><svg><use href="#kf-mark"/></svg></div>
+          <div class="appic" style="width:32px;height:32px;border-radius:7px"><svg><use href="#kf-mark"/></svg></div>
+        </div>
+      </div>
+      <p style="font-size:11.5px;opacity:.6;margin-top:16px">От 24 px летящую карточку допустимо упрощать до квадрата.</p>
+    </div>
+    <div class="carrier">
+      <small>Рис. 10 · Стикерпак</small>
+      <div class="cb">
+        <div class="stickers2">
+          <div class="stk sk1">Готово ✓</div>
+          <div class="stk sk2">В потоке</div>
+          <div class="stk sk3">Печать одобрена</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="carriers-2 rise">
+    <div class="carrier" style="min-height:0">
+      <small>Рис. 11 · Тёмная тема</small>
+      <div class="darkpanel">
+        <div class="du"><i style="background:var(--sun)"></i>Релиз 4.0 — выкатить на прод</div>
+        <div class="du"><i style="background:#FFC531"></i>Правки по лендингу · ДС</div>
+        <div class="du"><i style="background:var(--done)"></i>Ретро спринта 13 ✓</div>
+      </div>
+      <p style="font-size:11.5px;opacity:.6;margin-top:14px">Фон — графит, поверхности на тон светлее, текст — бумага. Ультрамарин и солнце без изменений.</p>
+    </div>
+    <div class="docstrip">
+      <span class="dsc">Рис. 12 · Документы</span>
+      <div class="dslist"><span>Титул отчёта</span><span>Шаблон письма</span><span>Слайд «Итоги спринта»</span><span>Бейдж участника</span><span>Папка команды</span></div>
+    </div>
+  </div>
+  <div class="sheetend"><span>08 / Носители</span><span>Лист 14</span></div>
+</section>
+
+<!-- ========== ПРИЛОЖЕНИЕ А ========== -->
+<section class="sheet" id="sA">
+  <div class="folio"><span>KanbanFlow — документ идентичности</span><span class="fc">Приложение А · Токены</span><span>Лист 15 / 15</span></div>
+  <div class="shead rise">
+    <div class="bnum">А</div>
+    <div class="kick">Приложение · справочная таблица</div>
+    <h2 class="st">Токены <span class="hl">системы</span></h2>
+  </div>
+  <div class="toktab rise">
+    <div class="tr head"><span>Токен</span><span>Значение</span><span>Назначение</span></div>
+    <div class="tr"><span class="t1">--kf-paper</span><span class="t2"><i class="sw2" style="background:#F4F3EE"></i>#F4F3EE</span><span>Фон всех поверхностей по умолчанию</span></div>
+    <div class="tr"><span class="t1">--kf-ink</span><span class="t2"><i class="sw2" style="background:#15161B"></i>#15161B</span><span>Текст, линейки, контуры</span></div>
+    <div class="tr"><span class="t1">--kf-ultra</span><span class="t2"><i class="sw2" style="background:#2727C7"></i>#2727C7</span><span>Действие: кнопки, ссылки, активные карточки</span></div>
+    <div class="tr"><span class="t1">--kf-sun</span><span class="t2"><i class="sw2" style="background:#FFCE1F"></i>#FFCE1F</span><span>Сигнал: летящая карточка, выделения</span></div>
+    <div class="tr"><span class="t1">--kf-done</span><span class="t2"><i class="sw2" style="background:#2FB56B"></i>#2FB56B</span><span>Статус «Готово», подтверждения</span></div>
+    <div class="tr"><span class="t1">--kf-block</span><span class="t2"><i class="sw2" style="background:#E8483F"></i>#E8483F</span><span>Статус «Блок», ошибки, запреты</span></div>
+    <div class="tr"><span class="t1">--kf-font-display</span><span class="t2">Oswald 500–700</span><span>Заголовки, номера листов</span></div>
+    <div class="tr"><span class="t1">--kf-font-text</span><span class="t2">IBM Plex Sans 400–600</span><span>Сплошной текст и интерфейс</span></div>
+    <div class="tr"><span class="t1">--kf-font-mono</span><span class="t2">IBM Plex Mono 400–600</span><span>Колонтитулы, токены, даты</span></div>
+    <div class="tr"><span class="t1">--kf-radius</span><span class="t2">0 px</span><span>Прямые углы — подпись издания 4.0</span></div>
+    <div class="tr"><span class="t1">--kf-border</span><span class="t2">1.5 px графит</span><span>Контур всех элементов</span></div>
+    <div class="tr"><span class="t1">--kf-dur-fly</span><span class="t2">240 мс · (.2,.8,.2,1)</span><span>Перелёт карточки между колонками</span></div>
+  </div>
+</section>
+
+</div><!-- /page -->
+
+<!-- ========== ИМПРИНТ ========== -->
+<footer class="imprint">
+  <div class="page" style="padding-bottom:0">
+    <div class="imp-mark">
+      <svg><use href="#kf-mark"/></svg>
+      <div>
+        <span class="lw">Kanban<b>Flow</b></span>
+        <span class="ltag" style="color:rgba(244,243,238,.6)">документ идентичности · изд. 4.0</span>
+      </div>
+    </div>
+    <div class="imp-grid">
+      <div><h6>Издание</h6><p>Брендбук, издание 4.0, «печатное». Подписано 27.11.2026. Тираж цифровой, срок действия бессрочный.</p></div>
+      <div><h6>Гарнитуры</h6><p>Oswald — плакат.<br>IBM Plex Sans — текст.<br>IBM Plex Mono — служба.</p></div>
+      <div><h6>Краски</h6><p>Бумага · Графит · Ультрамарин · Солнце + 6 статусных. Градиенты: 0. Восклицательных знаков на лист: ≤ 1.</p></div>
+      <div><h6>Импринт</h6><p>Свёрстано командой KanbanFlow на доске «Брендбук 4.0»: все карточки закрыты, ретроспектива проведена, торт съеден.</p></div>
+    </div>
+    <div class="imp-foot">
+      <span>© 2026 KanbanFlow</span>
+      <span>больше движения — меньше отчётов</span>
+      <a href="#s0">на обложку ↑</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
